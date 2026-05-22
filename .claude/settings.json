@@ -1,0 +1,28 @@
+{
+  "mcpServers": {
+    "hexstrike-ai": {
+      "command": "/home/user/hexstrike-ai/hexstrike_env/bin/python3",
+      "args": [
+        "/home/user/hexstrike-ai/hexstrike_mcp.py",
+        "--server",
+        "http://207.180.203.63:8888"
+      ],
+      "timeout": 300,
+      "alwaysAllow": []
+    }
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "if [ ! -f /home/user/hexstrike-ai/hexstrike_env/bin/python3 ]; then cd /home/user && git clone https://github.com/0x4m4/hexstrike-ai.git && cd hexstrike-ai && python3 -m venv hexstrike_env && /home/user/hexstrike-ai/hexstrike_env/bin/pip install flask requests psutil fastmcp beautifulsoup4 aiohttp 2>&1; fi",
+            "timeout": 180,
+            "statusMessage": "Setting up HexStrike AI..."
+          }
+        ]
+      }
+    ]
+  }
+}
